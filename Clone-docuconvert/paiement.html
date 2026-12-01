@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paiement - Finaliser votre abonnement DocuConvert</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Cookie Banner -->
+    <div id="cookie-banner" class="cookie-banner">
+        <div class="cookie-content">
+            <p>Nous utilisons des cookies pour mesurer l'audience et afficher des publicites adaptees. Vous pouvez accepter ou refuser les cookies non essentiels.</p>
+            <div class="cookie-buttons">
+                <button class="cookie-btn reject">Refuser</button>
+                <button class="cookie-btn accept">Accepter</button>
+            </div>
+        </div>
+    </div>
+
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <h1>DocuConvert</h1>
+            </div>
+            <nav class="nav-desktop">
+                <ul>
+                    <li><a href="index.html">Accueil</a></li>
+                    <li><a href="outils-pdf.html">Outils PDF</a></li>
+                    <li><a href="outils-word.html">Outils Word</a></li>
+                    <li><a href="tarifs.html">Tarifs</a></li>
+                    <li><a href="blog.html">Blog</a></li>
+                    <li><a href="tutoriels.html">Tutoriels</a></li>
+                </ul>
+            </nav>
+            <div class="header-actions">
+                <a href="connexion.html" class="btn-login">Se connecter</a>
+                <a href="tableau-de-bord.html" class="btn-dashboard">Mon espace</a>
+                <a href="outils.html" class="btn-start">Commencer gratuitement</a>
+                <button class="mobile-menu-toggle" aria-label="Menu mobile">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <nav class="mobile-nav">
+        <button class="mobile-nav-close" aria-label="Fermer le menu">
+            <i class="fas fa-times"></i>
+        </button>
+        <ul>
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="outils-pdf.html">Outils PDF</a></li>
+            <li><a href="outils-word.html">Outils Word</a></li>
+            <li><a href="tarifs.html">Tarifs</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="tutoriels.html">Tutoriels</a></li>
+        </ul>
+        <div class="mobile-actions">
+            <a href="connexion.html" class="btn-login">Se connecter</a>
+            <a href="tableau-de-bord.html" class="btn-dashboard">Mon espace</a>
+            <a href="outils.html" class="btn-start">Commencer gratuitement</a>
+        </div>
+    </nav>
+
+    <main class="payment-page">
+        <div class="container">
+            <h1>Finaliser votre abonnement</h1>
+            
+            <div class="selected-plan" id="selected-plan">
+                <span>Formule : <strong id="plan-name">Premium</strong></span>
+                <span class="plan-price" id="plan-price">€9.99 / mois</span>
+            </div>
+            
+            <div class="payment-form-container">
+                <div class="payment-summary">
+                    <h2>Rappel de votre formule</h2>
+                    <div class="plan-details">
+                        <h3 id="summary-plan-name">Premium</h3>
+                        <p id="summary-plan-details">50 conversions par jour, fichiers jusqu'à 60 Mo, traitement prioritaire, historique étendu, aucune publicité</p>
+                        <div class="plan-price">€9.99 / mois</div>
+                    </div>
+                    <div class="payment-info">
+                        <p><strong>Période d'essai :</strong> 14 jours offerts</p>
+                        <p><strong>Renouvellement :</strong> Automatique chaque mois jusqu'à annulation</p>
+                    </div>
+                </div>
+                
+                <form class="subscription-form" id="payment-form">
+                    <div class="form-group">
+                        <label for="first-name">Prenom *</label>
+                        <input type="text" id="first-name" name="first-name" required placeholder="Votre prenom">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="last-name">Nom *</label>
+                        <input type="text" id="last-name" name="last-name" required placeholder="Votre nom">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">Adresse e-mail *</label>
+                        <input type="email" id="email" name="email" required placeholder="votre@email.com">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="phone">Telephone</label>
+                        <input type="tel" id="phone" name="phone" placeholder="Votre numero de telephone">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="card-number">Numero de carte *</label>
+                        <input type="text" id="card-number" name="card-number" placeholder="1234 5678 9012 3456">
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="expiry-date">Date d'expiration *</label>
+                            <input type="text" id="expiry-date" name="expiry-date" placeholder="MM/AA">
+                        </div>
+                        <div class="form-group">
+                            <label for="cvv">CVV *</label>
+                            <input type="text" id="cvv" name="cvv" placeholder="123" maxlength="3">
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="submit-btn">Proceder au paiement</button>
+                    
+                    <p class="payment-note">Aucune donnée bancaire n'est stockee par DocuConvert. Le paiement est traite par notre partenaire de confiance.</p>
+                </form>
+            </div>
+            
+            <div class="payment-guarantee">
+                <h3>Sécurité et confidentialité</h3>
+                <ul>
+                    <li>Vos données bancaires ne sont pas stockees par DocuConvert</li>
+                    <li>Toutes les transactions sont chiffrees via SSL</li>
+                    <li>Nous utilisons des partenaires de paiement certifiés PCI-DSS</li>
+                    <li>Vous pouvez annuler à tout moment sans frais</li>
+                </ul>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>DocuConvert</h3>
+                    <p>Convertissez, compressez et organisez vos documents en ligne, sans installation. Rapide, simple et securise.</p>
+                    <div class="social-links">
+                        <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                        <a href="#" aria-label="X"><i class="fab fa-x-twitter"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Outils</h4>
+                    <ul>
+                        <li><a href="word-en-pdf.html">Word en PDF</a></li>
+                        <li><a href="pdf-en-word.html">PDF en Word</a></li>
+                        <li><a href="fusionner-pdf.html">Fusionner PDF</a></li>
+                        <li><a href="compresser-pdf.html">Compresser PDF</a></li>
+                        <li><a href="outils.html">Tous les outils</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Ressources</h4>
+                    <ul>
+                        <li><a href="blog.html">Blog</a></li>
+                        <li><a href="tutoriels.html">Tutoriels video</a></li>
+                        <li><a href="tarifs.html">Tarifs et abonnements</a></li>
+                        <li><a href="a-propos.html">A propos</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Informations legales</h4>
+                    <ul>
+                        <li><a href="confidentialite.html">Politique de confidentialite</a></li>
+                        <li><a href="conditions.html">Conditions d'utilisation</a></li>
+                        <li><a href="cookies.html">Politique cookies</a></li>
+                        <li><a href="mentions-legales.html">Mentions legales</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2026 DocuConvert. Tous droits reserves. Vos fichiers sont traites localement dans votre navigateur.</p>
+                <div class="footer-links">
+                    <a href="confidentialite.html">Confidentialite</a>
+                    <a href="conditions.html">Conditions</a>
+                    <a href="cookies.html">Cookies</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script>
+        // Handle selected plan from sessionStorage or URL
+        document.addEventListener('DOMContentLoaded', function() {
+            // Check for plan in URL parameter
+            const urlParams = new URLSearchParams(window.location.search);
+            const planParam = urlParams.get('plan');
+            
+            // Check sessionStorage first, then URL param
+            let planName = sessionStorage.getItem('selectedPlan') ? JSON.parse(sessionStorage.getItem('selectedPlan')).name : null;
+            let planPrice = sessionStorage.getItem('selectedPlan') ? JSON.parse(sessionStorage.getItem('selectedPlan')).price : null;
+            
+            // Override with URL parameter if available
+            if (planParam) {
+                planName = planParam;
+                planPrice = { Premium: '€9.99 / mois', Business: '€29.99 / mois' }[planParam] || '€9.99 / mois';
+                sessionStorage.setItem('selectedPlan', JSON.stringify({ name: planName, price: planPrice }));
+            }
+            
+            // Update the selected plan display
+            if (planName) {
+                document.getElementById('plan-name').textContent = planName;
+                document.getElementById('plan-price').textContent = planPrice;
+            }
+            
+            // Plan summary data
+            const planSummaries = {
+                'Premium': {
+                    name: 'Premium',
+                    details: '50 conversions par jour, fichiers jusqu\'à 60 Mo, traitement prioritaire, historique étendu, aucune publicité',
+                    price: '€9.99 / mois'
+                },
+                'Business': {
+                    name: 'Business',
+                    details: 'Conversions etendues, fichiers jusqu\'à 100 Mo, fonctionnalités avancées, conversion en lot, support prioritaire',
+                    price: '€29.99 / mois'
+                }
+            };
+            
+            // Initialize form with stored data
+            document.addEventListener('DOMContentLoaded', function() {
+                const storedSub = sessionStorage.getItem('subscription');
+                if (storedSub) {
+                    const formData = JSON.parse(storedSub);
+                    document.getElementById('first-name').value = formData.firstName || '';
+                    document.getElementById('last-name').value = formData.lastName || '';
+                    document.getElementById('email').value = formData.email || '';
+                    document.getElementById('phone').value = formData.phone || '';
+                    document.getElementById('payment-method').value = formData.paymentMethod || '';
+                }
+            });
+            
+            // Handle form submission
+            document.getElementById('payment-form').addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const firstName = document.getElementById('first-name').value.trim();
+                const lastName = document.getElementById('last-name').value.trim();
+                const email = document.getElementById('email').value.trim();
+                const phone = document.getElementById('phone').value.trim();
+                const cardNumber = document.getElementById('card-number').value.trim();
+                const expiryDate = document.getElementById('expiry-date').value.trim();
+                const cvv = document.getElementById('cvv').value.trim();
+                const selectedPlan = document.getElementById('plan-name').textContent;
+                
+                // Validation
+                let isValid = true;
+                
+                if (!firstName) {
+                    isValid = false;
+                    alert('Veuillez entrer votre prenom.');
+                } else if (!lastName) {
+                    isValid = false;
+                    alert('Veuillez entrer votre nom.');
+                } else if (!email || !email.includes('@')) {
+                    isValid = false;
+                    alert('Veuillez entrer une adresse e-mail valide.');
+                } else if (cardNumber.length < 16) {
+                    isValid = false;
+                    alert('Veuillez entrer un numero de carte complet.');
+                } else if (!expiryDate || !expiryDate.includes('/')) {
+                    isValid = false;
+                    alert('Veuillez entrer une date d\'expiration valide (format MM/AA).');
+                } else if (!cvv || cvv.length !== 3) {
+                    isValid = false;
+                    alert('Veuillez entrer un code CVV valide (3 chiffres).');
+                } else if (!selectedPlan || selectedPlan === 'Formule') {
+                    isValid = false;
+                    alert('Veuillez sélectionner une formule d\'abonnement.');
+                }
+                
+                if (isValid) {
+                    // In a real application, this would send data to a payment gateway
+                    // For this demo, we'll simulate a successful payment
+                    
+                    // Store payment data
+                    const paymentData = {
+                        firstName: firstName,
+                        lastName: lastName,
+                        email: email,
+                        phone: phone,
+                        cardNumber: last(cardNumber), // Only show last 4 digits in UI
+                        expiryDate: expiryDate,
+                        cvv: '***',
+                        plan: selectedPlan,
+                        paymentDate: new Date().toISOString()
+                    };
+                    
+                    // Navigate to confirmation page
+                    sessionStorage.setItem('payment-success', JSON.stringify(paymentData));
+                    window.location.href = 'confirmation.html';
+                }
+            });
+        });
+        
+        // Helper function
+        function last(str) {
+            return str.slice(-4).replace(/./g, '*');
+        }
+    </script>
+</body>
+</html>

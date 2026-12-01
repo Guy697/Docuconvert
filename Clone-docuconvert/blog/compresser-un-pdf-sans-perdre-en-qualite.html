@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Compresser un PDF sans perdre en qualité - DocuConvert Blog</title>
+    <meta name="description" content="Les bonnes pratiques pour alléger un PDF trop lourd destiné à l'envoi par e-mail ou à la mise en ligne.">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Cookie Banner -->
+    <div id="cookie-banner" class="cookie-banner">
+        <div class="cookie-content">
+            <p>Nous utilisons des cookies pour mesurer l'audience et afficher des publicites adaptees. Vous pouvez accepter ou refuser les cookies non essentiels.</p>
+            <div class="cookie-buttons">
+                <button class="cookie-btn reject">Refuser</button>
+                <button class="cookie-btn accept">Accepter</button>
+            </div>
+        </div>
+    </div>
+
+    <header class="header">
+        <div class="container">
+            <div class="logo"><h1>DocuConvert</h1></div>
+            <nav class="nav-desktop">
+                <ul>
+                    <li><a href="../index.html">Accueil</a></li>
+                    <li><a href="../outils-pdf.html">Outils PDF</a></li>
+                    <li><a href="../outils-word.html">Outils Word</a></li>
+                    <li><a href="../tarifs.html">Tarifs</a></li>
+                    <li><a href="../blog.html">Blog</a></li>
+                    <li><a href="../tutoriels.html">Tutoriels</a></li>
+                </ul>
+            </nav>
+            <div class="header-actions">
+                <a href="../connexion.html" class="btn-login">Se connecter</a>
+                <a href="../tableau-de-bord.html" class="btn-dashboard">Mon espace</a>
+                <a href="../outils.html" class="btn-start">Commencer gratuitement</a>
+                <button class="mobile-menu-toggle" aria-label="Menu mobile"><i class="fas fa-bars"></i></button>
+            </div>
+        </div>
+    </header>
+
+    <nav class="mobile-nav">
+        <button class="mobile-nav-close" aria-label="Fermer le menu"><i class="fas fa-times"></i></button>
+        <ul>
+            <li><a href="../index.html">Accueil</a></li>
+            <li><a href="../outils-pdf.html">Outils PDF</a></li>
+            <li><a href="../outils-word.html">Outils Word</a></li>
+            <li><a href="../tarifs.html">Tarifs</a></li>
+            <li><a href="../blog.html">Blog</a></li>
+            <li><a href="../tutoriels.html">Tutoriels</a></li>
+        </ul>
+        <div class="mobile-actions">
+            <a href="../connexion.html" class="btn-login">Se connecter</a>
+            <a href="../tableau-de-bord.html" class="btn-dashboard">Mon espace</a>
+            <a href="../outils.html" class="btn-start">Commencer gratuitement</a>
+        </div>
+    </nav>
+
+    <main>
+        <article class="blog-post">
+            <div class="container">
+                <nav class="breadcrumb" style="margin-bottom: 30px;">
+                    <a href="../index.html">Accueil</a> / <a href="../blog.html">Blog</a> / Compresser un PDF
+                </nav>
+                
+                <div class="article-meta" style="margin-bottom: 20px;">
+                    <span class="blog-category">Conversion PDF</span>
+                    <time datetime="2026-02-11">11 février 2026</time>
+                    <span>5 min de lecture</span>
+                </div>
+                
+                <h1>Compresser un PDF sans perdre en qualité</h1>
+                
+                <div class="article-image" style="margin: 30px 0;">
+                    <img src="../img/blog2.jpg" alt="Compresser PDF" style="width: 100%; max-width: 800px; border-radius: var(--border-radius);">
+                </div>
+                
+                <p>Un PDF trop lourd pose problème : impossible de l'envoyer par e-mail (limite souvent à 25 Mo), lenteur de téléchargement, stockage saturé. Voici comment réduire la taille de vos fichiers sans sacrifier la lisibilité.</p>
+                
+                <h2>Comprendre ce qui alourdit un PDF</h2>
+                <p>Les principaux facteurs de taille sont :</p>
+                <ul>
+                    <li><strong>Images haute résolution :</strong> Souvent la cause principale (photos, scans).</li>
+                    <li><strong>Polices embarquées :</strong> Chaque police ajoutée augmente la taille.</li>
+                    <li><strong>Objets vectoriels complexes :</strong> Graphiques, logos, schémas détaillés.</li>
+                    <li><strong>Métadonnées et fragments :</strong> Données cachées, révisions, miniatures.</li>
+                </ul>
+                
+                <h2>Les bonnes pratiques de compression</h2>
+                <p><strong>1. Optimisez les images avant insertion</strong> : Redimensionnez-les à la taille d'affichage réelle (ex: 1200px de large max) et compressez en JPEG qualité 85%.</p>
+                <p><strong>2. Utilisez la compression PDF native</strong> : Notre outil <a href="../compresser-pdf.html">Compresser PDF</a> applique plusieurs techniques : sous-échantillonnage d'images, suppression des métadonnées inutiles, optimisation des polices.</p>
+                <p><strong>3. Choisissez le bon niveau</strong> :</p>
+                <ul>
+                    <li><em>Faible :</em> Pour documents texte, qualité maximale préservée</li>
+                    <li><em>Moyen :</em> Équilibre idéal pour la plupart des cas</li>
+                    <li><em>Fort :</em> Pour envoi e-mail urgent, perte de qualité acceptable</li>
+                </ul>
+                
+                <h2>Exemple concret : 40 Mo → 8 Mo</h2>
+                <p>Un rapport de 50 pages avec photos :</p>
+                <ol>
+                    <li>Original : 42,3 Mo (photos 12 MP non optimisées)</li>
+                    <li>Après compression "Moyen" : 9,1 Mo (lisibilité parfaite à l'écran)</li>
+                    <li>Après compression "Fort" : 4,8 Mo (lisible, léger flou sur photos)</li>
+                </ol>
+                
+                <h2>Traitement local = confidentialité totale</h2>
+                <p>Vos documents sensibles (contrats, factures, dossiers médicaux) ne sont jamais envoyés sur nos serveurs. La compression s'effectue dans votre navigateur.</p>
+                
+                <h2>Besoin de compresser régulièrement ?</h2>
+                <p>L'abonnement <a href="../tarifs.html">Premium</a> permet des fichiers jusqu'à 60 Mo (contre 25 Mo en gratuit) et 50 conversions quotidiennes sans publicité.</p>
+                
+                <div class="article-footer" style="margin-top: 50px; padding-top: 30px; border-top: 1px solid var(--border-color);">
+                    <a href="../blog.html" class="btn-outline">← Retour au blog</a>
+                </div>
+            </div>
+        </article>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>DocuConvert</h3>
+                    <p>Convertissez, compressez et organisez vos documents en ligne, sans installation. Rapide, simple et securise.</p>
+                    <div class="social-links">
+                        <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                        <a href="#" aria-label="X"><i class="fab fa-x-twitter"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Outils</h4>
+                    <ul>
+                        <li><a href="../word-en-pdf.html">Word en PDF</a></li>
+                        <li><a href="../pdf-en-word.html">PDF en Word</a></li>
+                        <li><a href="../fusionner-pdf.html">Fusionner PDF</a></li>
+                        <li><a href="../compresser-pdf.html">Compresser PDF</a></li>
+                        <li><a href="../outils.html">Tous les outils</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Ressources</h4>
+                    <ul>
+                        <li><a href="../blog.html">Blog</a></li>
+                        <li><a href="../tutoriels.html">Tutoriels video</a></li>
+                        <li><a href="../tarifs.html">Tarifs et abonnements</a></li>
+                        <li><a href="../a-propos.html">A propos</a></li>
+                        <li><a href="../contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Informations legales</h4>
+                    <ul>
+                        <li><a href="../confidentialite.html">Politique de confidentialite</a></li>
+                        <li><a href="../conditions.html">Conditions d'utilisation</a></li>
+                        <li><a href="../cookies.html">Politique cookies</a></li>
+                        <li><a href="../mentions-legales.html">Mentions legales</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 DocuConvert. Tous droits reserves. Vos fichiers sont traites localement dans votre navigateur.</p>
+                <div class="footer-links">
+                    <a href="../confidentialite.html">Confidentialite</a>
+                    <a href="../conditions.html">Conditions</a>
+                    <a href="../cookies.html">Cookies</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>

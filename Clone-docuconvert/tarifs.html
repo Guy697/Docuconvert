@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tarifs et abonnements - Gratuit, Premium et Business | DocuConvert</title>
+    <meta name="description" content="Commencez gratuitement, puis choisissez la formule adaptee a votre volume de documents. Sans engagement, resiliable a tout moment.">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .pricing-page {
+            padding: 80px 0;
+            background-color: var(--bg-light);
+        }
+        
+        .pricing-page h1 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+        
+        .pricing-page > .container > p {
+            text-align: center;
+            color: var(--text-light);
+            margin-bottom: 50px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .pricing-page .pricing-card {
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        
+        .pricing-page .pricing-card.selected {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
+        }
+        
+        .comparison-table {
+            margin: 60px 0;
+            background-color: var(--bg-white);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+        }
+        
+        .comparison-table h2 {
+            text-align: center;
+            padding: 30px;
+            margin: 0;
+            font-size: 1.75rem;
+            background-color: var(--bg-light);
+        }
+        
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            border-top: 1px solid var(--border-color);
+        }
+        
+        .comparison-column {
+            padding: 20px;
+            text-align: center;
+            border-right: 1px solid var(--border-color);
+        }
+        
+        .comparison-column:last-child {
+            border-right: none;
+        }
+        
+        .comparison-column h3 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            color: var(--primary-color);
+        }
+        
+        .comparison-column p {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+        
+        .payment-section {
+            margin-top: 60px;
+            background-color: var(--bg-white);
+            padding: 50px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-md);
+        }
+        
+        .payment-section h2 {
+            text-align: center;
+            margin-bottom: 10px;
+            font-size: 1.75rem;
+        }
+        
+        .payment-section > p {
+            text-align: center;
+            color: var(--text-light);
+            margin-bottom: 30px;
+        }
+        
+        .selected-plan {
+            display: none;
+            align-items: center;
+            justify-content: space-between;
+            padding: 15px 20px;
+            background-color: var(--bg-light);
+            border-radius: var(--border-radius);
+            margin-bottom: 25px;
+            border: 2px solid var(--primary-color);
+        }
+        
+        .selected-plan.active {
+            display: flex;
+        }
+        
+        .selected-plan span:first-child {
+            font-weight: 600;
+        }
+        
+        .selected-plan .plan-price {
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+        
+        .payment-form {
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+        
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid var(--border-color);
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+        
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+        
+        .form-group input.error {
+            border-color: var(--danger-color);
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+        
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            background-color: var(--primary-color);
+            color: var(--text-white);
+            border: none;
+            border-radius: var(--border-radius);
+            font-size: 1.125rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+        }
+        
+        .submit-btn:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+        
+        .payment-note {
+            text-align: center;
+            color: var(--text-light);
+            font-size: 0.875rem;
+            margin-top: 20px;
+            line-height: 1.5;
+        }
+        
+        @media (max-width: 768px) {
+            .comparison-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .comparison-column {
+                border-right: none;
+                border-bottom: 1px solid var(--border-color);
+            }
+            
+            .comparison-column:last-child {
+                border-bottom: none;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Cookie Banner -->
+    <div id="cookie-banner" class="cookie-banner">
+        <div class="cookie-content">
+            <p>Nous utilisons des cookies pour mesurer l'audience et afficher des publicites adaptees. Vous pouvez accepter ou refuser les cookies non essentiels.</p>
+            <div class="cookie-buttons">
+                <button class="cookie-btn reject">Refuser</button>
+                <button class="cookie-btn accept">Accepter</button>
+            </div>
+        </div>
+    </div>
+
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <h1>DocuConvert</h1>
+            </div>
+            <nav class="nav-desktop">
+                <ul>
+                    <li><a href="index.html">Accueil</a></li>
+                    <li><a href="outils-pdf.html">Outils PDF</a></li>
+                    <li><a href="outils-word.html">Outils Word</a></li>
+                    <li><a href="tarifs.html" class="active">Tarifs</a></li>
+                    <li><a href="blog.html">Blog</a></li>
+                    <li><a href="tutoriels.html">Tutoriels</a></li>
+                </ul>
+            </nav>
+            <div class="header-actions">
+                <a href="connexion.html" class="btn-login">Se connecter</a>
+                <a href="tableau-de-bord.html" class="btn-dashboard">Mon espace</a>
+                <a href="outils.html" class="btn-start">Commencer gratuitement</a>
+                <button class="mobile-menu-toggle" aria-label="Menu mobile">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <nav class="mobile-nav">
+        <button class="mobile-nav-close" aria-label="Fermer le menu">
+            <i class="fas fa-times"></i>
+        </button>
+        <ul>
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="outils-pdf.html">Outils PDF</a></li>
+            <li><a href="outils-word.html">Outils Word</a></li>
+            <li><a href="tarifs.html" class="active">Tarifs</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="tutoriels.html">Tutoriels</a></li>
+        </ul>
+        <div class="mobile-actions">
+            <a href="connexion.html" class="btn-login">Se connecter</a>
+            <a href="tableau-de-bord.html" class="btn-dashboard">Mon espace</a>
+            <a href="outils.html" class="btn-start">Commencer gratuitement</a>
+        </div>
+    </nav>
+
+    <main class="pricing-page">
+        <div class="container">
+            <h1>Tarifs simples et transparents</h1>
+            <p>Commencez gratuitement, puis choisissez la formule adaptee a votre volume de documents. Sans engagement, resiliable a tout moment.</p>
+            
+            <div class="pricing-grid">
+                <div class="pricing-card" data-plan="Gratuit">
+                    <h3>Gratuit</h3>
+                    <div class="price">€0</div>
+                    <ul>
+                        <li>3 conversions par jour</li>
+                        <li>Fichiers jusqu'a 25 Mo</li>
+                        <li>Acces aux outils essentiels</li>
+                        <li>Publicites affichees</li>
+                    </ul>
+                    <a href="outils.html" class="btn-outline">Commencer gratuitement</a>
+                </div>
+                
+                <div class="pricing-card popular" data-plan="Premium">
+                    <div class="popular-badge">Le plus choisi</div>
+                    <h3>Premium</h3>
+                    <div class="price">€9.99 / mois</div>
+                    <ul>
+                        <li>Jusqu'a 50 conversions par jour</li>
+                        <li>Fichiers jusqu'a 60 Mo</li>
+                        <li>Traitement prioritaire</li>
+                        <li>Historique etendu</li>
+                        <li>Aucune publicite</li>
+                    </ul>
+                    <button class="btn-primary select-plan-btn">Choisir Premium</button>
+                </div>
+                
+                <div class="pricing-card" data-plan="Business">
+                    <h3>Business</h3>
+                    <div class="price">€29.99 / mois</div>
+                    <ul>
+                        <li>Conversions etendues</li>
+                        <li>Fichiers jusqu'a 100 Mo</li>
+                        <li>Fonctionnalites avancees</li>
+                        <li>Conversion en lot</li>
+                        <li>Support prioritaire</li>
+                    </ul>
+                    <button class="btn-outline select-plan-btn">Choisir Business</button>
+                </div>
+            </div>
+            
+            <div class="comparison-table">
+                <h2>Comparaison des limites de chaque formule</h2>
+                <div class="comparison-grid">
+                    <div class="comparison-column">
+                        <h3>Gratuit</h3>
+                        <p>3 conversions par jour, fichiers jusqu'a 25 Mo, outils essentiels, publicites affichees.</p>
+                    </div>
+                    <div class="comparison-column">
+                        <h3>Premium</h3>
+                        <p>50 conversions par jour, fichiers jusqu'a 60 Mo, traitement prioritaire, historique etendu, sans publicite.</p>
+                    </div>
+                    <div class="comparison-column">
+                        <h3>Business</h3>
+                        <p>Conversions etendues, fichiers jusqu'a 100 Mo, fonctionnalites avancees, conversion en lot, support prioritaire.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <section class="payment-section">
+                <h2>Finaliser votre abonnement</h2>
+                <p>Choisissez une formule ci-dessus et remplissez le formulaire pour finaliser votre abonnement.</p>
+                
+                <div class="selected-plan" id="selected-plan">
+                    <span>Formule selectionnee : <strong id="plan-name">Premium</strong></span>
+                    <span class="plan-price" id="plan-price">€9.99 / mois</span>
+                </div>
+                
+                <form class="payment-form" id="subscription-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="first-name">Prenom *</label>
+                            <input type="text" id="first-name" name="first-name" required placeholder="Votre prenom">
+                        </div>
+                        <div class="form-group">
+                            <label for="last-name">Nom *</label>
+                            <input type="text" id="last-name" name="last-name" required placeholder="Votre nom">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">Adresse e-mail *</label>
+                        <input type="email" id="email" name="email" required placeholder="votre@email.com">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="phone">Telephone</label>
+                        <input type="tel" id="phone" name="phone" placeholder="Votre numero de telephone">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="payment-method">Methode de paiement</label>
+                        <select id="payment-method" name="payment-method" required>
+                            <option value="">Selectionnez un moyen de paiement</option>
+                            <option value="card">Carte bancaire</option>
+                            <option value="paypal">PayPal</option>
+                            <option value="transfer">Virement bancaire</option>
+                        </select>
+                    </div>
+                    
+                    <button type="submit" class="submit-btn">Poursuivre vers le paiement</button>
+                    
+                    <p class="payment-note">Le paiement est traite par la passerelle securisee de votre boutique. Aucune donnee bancaire n'est stockee par DocuConvert.</p>
+                </form>
+            </section>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>DocuConvert</h3>
+                    <p>Convertissez, compressez et organisez vos documents en ligne, sans installation. Rapide, simple et securise.</p>
+                    <div class="social-links">
+                        <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                        <a href="#" aria-label="X"><i class="fab fa-x-twitter"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Outils</h4>
+                    <ul>
+                        <li><a href="word-en-pdf.html">Word en PDF</a></li>
+                        <li><a href="pdf-en-word.html">PDF en Word</a></li>
+                        <li><a href="fusionner-pdf.html">Fusionner PDF</a></li>
+                        <li><a href="compresser-pdf.html">Compresser PDF</a></li>
+                        <li><a href="outils.html">Tous les outils</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Ressources</h4>
+                    <ul>
+                        <li><a href="blog.html">Blog</a></li>
+                        <li><a href="tutoriels.html">Tutoriels video</a></li>
+                        <li><a href="tarifs.html">Tarifs et abonnements</a></li>
+                        <li><a href="a-propos.html">A propos</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Informations legales</h4>
+                    <ul>
+                        <li><a href="confidentialite.html">Politique de confidentialite</a></li>
+                        <li><a href="conditions.html">Conditions d'utilisation</a></li>
+                        <li><a href="cookies.html">Politique cookies</a></li>
+                        <li><a href="mentions-legales.html">Mentions legales</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2026 DocuConvert. Tous droits reserves. Vos fichiers sont traites localement dans votre navigateur.</p>
+                <div class="footer-links">
+                    <a href="confidentialite.html">Confidentialite</a>
+                    <a href="conditions.html">Conditions</a>
+                    <a href="cookies.html">Cookies</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script>
+        // Handle plan selection
+        document.addEventListener('DOMContentLoaded', function() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const planParam = urlParams.get('plan');
+            
+            if (planParam) {
+                selectPlan(planParam);
+            }
+            
+            document.querySelectorAll('.select-plan-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const card = this.closest('.pricing-card');
+                    const plan = card.dataset.plan;
+                    selectPlan(plan);
+                });
+            });
+            
+            function selectPlan(planName) {
+                const plans = {
+                    'Premium': { price: '€9.99 / mois' },
+                    'Business': { price: '€29.99 / mois' }
+                };
+                
+                const plan = plans[planName];
+                if (plan) {
+                    document.getElementById('plan-name').textContent = planName;
+                    document.getElementById('plan-price').textContent = plan.price;
+                    document.getElementById('selected-plan').classList.add('active');
+                    
+                    // Highlight selected card
+                    document.querySelectorAll('.pricing-card').forEach(card => {
+                        card.classList.remove('selected');
+                        if (card.dataset.plan === planName) {
+                            card.classList.add('selected');
+                        }
+                    });
+                    
+                    // Scroll to payment section
+                    document.getElementById('selected-plan').scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            }
+            
+            // Handle form submission
+            document.getElementById('subscription-form').addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const selectedPlan = document.getElementById('selected-plan').classList.contains('active') 
+                    ? document.getElementById('plan-name').textContent 
+                    : null;
+                
+                if (!selectedPlan) {
+                    alert('Veuillez choisir une formule d\'abonnement avant de continuer.');
+                    document.querySelector('.pricing-grid').scrollIntoView({ behavior: 'smooth' });
+                    return;
+                }
+                
+                const formData = {
+                    firstName: document.getElementById('first-name').value,
+                    lastName: document.getElementById('last-name').value,
+                    email: document.getElementById('email').value,
+                    phone: document.getElementById('phone').value,
+                    paymentMethod: document.getElementById('payment-method').value,
+                    plan: selectedPlan
+                };
+                
+                // Store in sessionStorage for payment page
+                sessionStorage.setItem('subscription', JSON.stringify(formData));
+                
+                // Navigate to payment page
+                window.location.href = 'paiement.html?plan=' + encodeURIComponent(selectedPlan);
+            });
+        });
+    </script>
+</body>
+</html>

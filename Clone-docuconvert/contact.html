@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact - DocuConvert</title>
+    <meta name="description" content="Contactez l'équipe DocuConvert pour toute question ou demande de support.">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Cookie Banner -->
+    <div id="cookie-banner" class="cookie-banner">
+        <div class="cookie-content">
+            <p>Nous utilisons des cookies pour mesurer l'audience et afficher des publicites adaptees. Vous pouvez accepter ou refuser les cookies non essentiels.</p>
+            <div class="cookie-buttons">
+                <button class="cookie-btn reject">Refuser</button>
+                <button class="cookie-btn accept">Accepter</button>
+            </div>
+        </div>
+    </div>
+
+    <header class="header">
+        <div class="container">
+            <div class="logo"><h1>DocuConvert</h1></div>
+            <nav class="nav-desktop">
+                <ul>
+                    <li><a href="index.html">Accueil</a></li>
+                    <li><a href="outils-pdf.html">Outils PDF</a></li>
+                    <li><a href="outils-word.html">Outils Word</a></li>
+                    <li><a href="tarifs.html">Tarifs</a></li>
+                    <li><a href="blog.html">Blog</a></li>
+                    <li><a href="tutoriels.html">Tutoriels</a></li>
+                </ul>
+            </nav>
+            <div class="header-actions">
+                <a href="connexion.html" class="btn-login">Se connecter</a>
+                <a href="tableau-de-bord.html" class="btn-dashboard">Mon espace</a>
+                <a href="outils.html" class="btn-start">Commencer gratuitement</a>
+                <button class="mobile-menu-toggle" aria-label="Menu mobile"><i class="fas fa-bars"></i></button>
+            </div>
+        </div>
+    </header>
+
+    <nav class="mobile-nav">
+        <button class="mobile-nav-close" aria-label="Fermer le menu"><i class="fas fa-times"></i></button>
+        <ul>
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="outils-pdf.html">Outils PDF</a></li>
+            <li><a href="outils-word.html">Outils Word</a></li>
+            <li><a href="tarifs.html">Tarifs</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="tutoriels.html">Tutoriels</a></li>
+        </ul>
+        <div class="mobile-actions">
+            <a href="connexion.html" class="btn-login">Se connecter</a>
+            <a href="tableau-de-bord.html" class="btn-dashboard">Mon espace</a>
+            <a href="outils.html" class="btn-start">Commencer gratuitement</a>
+        </div>
+    </nav>
+
+    <main class="content-page">
+        <div class="container">
+            <div class="content-body">
+                <h1>Contactez-nous</h1>
+                
+                <div class="contact-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px; margin-top: 40px;">
+                    <div class="contact-card" style="background-color: var(--bg-white); padding: 30px; border-radius: var(--border-radius); box-shadow: var(--shadow-sm); text-align: center;">
+                        <i class="fas fa-envelope" style="font-size: 2rem; color: var(--primary-color); margin-bottom: 20px;"></i>
+                        <h3>E-mail</h3>
+                        <p><a href="mailto:contact@docuconvert.fr" style="color: var(--primary-color); text-decoration: none;">contact@docuconvert.fr</a></p>
+                    </div>
+                    
+                    <div class="contact-card" style="background-color: var(--bg-white); padding: 30px; border-radius: var(--border-radius); box-shadow: var(--shadow-sm); text-align: center;">
+                        <i class="fas fa-clock" style="font-size: 2rem; color: var(--primary-color); margin-bottom: 20px;"></i>
+                        <h3>Horaires</h3>
+                        <p>Lundi - Vendredi : 9h à 18h</p>
+                        <p>Samedi - Dimanche : Fermé</p>
+                    </div>
+                    
+                    <div class="contact-card" style="background-color: var(--bg-white); padding: 30px; border-radius: var(--border-radius); box-shadow: var(--shadow-sm); text-align: center;">
+                        <i class="fas fa-question-circle" style="font-size: 2rem; color: var(--primary-color); margin-bottom: 20px;"></i>
+                        <h3>FAQ</h3>
+                        <p>Consultez notre <a href="blog.html" style="color: var(--primary-color); text-decoration: none;">Blog</a> et nos <a href="tutoriels.html" style="color: var(--primary-color); text-decoration: none;">tutoriels</a>.</p>
+                    </div>
+                </div>
+                
+                <div style="margin-top: 50px; background-color: var(--bg-white); padding: 40px; border-radius: var(--border-radius); box-shadow: var(--shadow-sm);">
+                    <h2 style="text-align: center; margin-bottom: 30px;">Envoyez-nous un message</h2>
+                    <form id="contact-form" class="form-card">
+                        <div class="form-group">
+                            <label for="contact-name">Votre nom</label>
+                            <input type="text" id="contact-name" name="contact-name" placeholder="Votre nom">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="contact-email">Adresse e-mail</label>
+                            <input type="email" id="contact-email" name="contact-email" placeholder="votre@email.com">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="contact-subject">Sujet</label>
+                            <input type="text" id="contact-subject" name="contact-subject" placeholder="Sujet du message">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="contact-message">Message</label>
+                            <textarea id="contact-message" name="contact-message" rows="5" placeholder="Votre message"></textarea>
+                        </div>
+                        
+                        <button type="submit" class="btn-auth">Envoyer le message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>DocuConvert</h3>
+                    <p>Convertissez, compressez et organisez vos documents en ligne, sans installation. Rapide, simple et securise.</p>
+                    <div class="social-links">
+                        <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                        <a href="#" aria-label="X"><i class="fab fa-x-twitter"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Outils</h4>
+                    <ul>
+                        <li><a href="word-en-pdf.html">Word en PDF</a></li>
+                        <li><a href="pdf-en-word.html">PDF en Word</a></li>
+                        <li><a href="fusionner-pdf.html">Fusionner PDF</a></li>
+                        <li><a href="compresser-pdf.html">Compresser PDF</a></li>
+                        <li><a href="outils.html">Tous les outils</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Ressources</h4>
+                    <ul>
+                        <li><a href="blog.html">Blog</a></li>
+                        <li><a href="tutoriels.html">Tutoriels video</a></li>
+                        <li><a href="tarifs.html">Tarifs et abonnements</a></li>
+                        <li><a href="a-propos.html">A propos</a></li>
+                        <li><a href="contact.html" class="active">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Informations legales</h4>
+                    <ul>
+                        <li><a href="confidentialite.html">Politique de confidentialite</a></li>
+                        <li><a href="conditions.html">Conditions d'utilisation</a></li>
+                        <li><a href="cookies.html">Politique cookies</a></li>
+                        <li><a href="mentions-legales.html">Mentions legales</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 DocuConvert. Tous droits reserves. Vos fichiers sont traites localement dans votre navigateur.</p>
+                <div class="footer-links">
+                    <a href="confidentialite.html">Confidentialite</a>
+                    <a href="conditions.html">Conditions</a>
+                    <a href="cookies.html">Cookies</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

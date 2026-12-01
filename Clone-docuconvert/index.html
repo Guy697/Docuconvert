@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DocuConvert - Convertir, compresser et organiser vos documents en ligne</title>
+    <meta name="description" content="Convertissez, compressez et organisez vos documents en quelques secondes. Des outils simples, rapides et accessibles directement en ligne.">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Cookie Banner -->
+    <div id="cookie-banner" class="cookie-banner">
+        <div class="cookie-content">
+            <p>Nous utilisons des cookies pour mesurer l'audience et afficher des publicites adaptees. Vous pouvez accepter ou refuser les cookies non essentiels.</p>
+            <div class="cookie-buttons">
+                <button class="cookie-btn reject">Refuser</button>
+                <button class="cookie-btn accept">Accepter</button>
+            </div>
+        </div>
+    </div>
+
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <h1>DocuConvert</h1>
+            </div>
+            <nav class="nav-desktop">
+                <ul>
+                    <li><a href="index.html" class="active">Accueil</a></li>
+                    <li><a href="outils-pdf.html">Outils PDF</a></li>
+                    <li><a href="outils-word.html">Outils Word</a></li>
+                    <li><a href="tarifs.html">Tarifs</a></li>
+                    <li><a href="blog.html">Blog</a></li>
+                    <li><a href="tutoriels.html">Tutoriels</a></li>
+                </ul>
+            </nav>
+            <div class="header-actions">
+                <a href="connexion.html" class="btn-login">Se connecter</a>
+                <a href="tableau-de-bord.html" class="btn-dashboard">Mon espace</a>
+                <a href="outils.html" class="btn-start">Commencer gratuitement</a>
+                <button class="mobile-menu-toggle" aria-label="Menu mobile">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <nav class="mobile-nav">
+        <button class="mobile-nav-close" aria-label="Fermer le menu">
+            <i class="fas fa-times"></i>
+        </button>
+        <ul>
+            <li><a href="index.html" class="active">Accueil</a></li>
+            <li><a href="outils-pdf.html">Outils PDF</a></li>
+            <li><a href="outils-word.html">Outils Word</a></li>
+            <li><a href="tarifs.html">Tarifs</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="tutoriels.html">Tutoriels</a></li>
+        </ul>
+        <div class="mobile-actions">
+            <a href="connexion.html" class="btn-login">Se connecter</a>
+            <a href="tableau-de-bord.html" class="btn-dashboard">Mon espace</a>
+            <a href="outils.html" class="btn-start">Commencer gratuitement</a>
+        </div>
+    </nav>
+
+    <main>
+        <section class="hero">
+            <div class="container">
+                <h2>Conversion 100 % en ligne, sans installation</h2>
+                <p>Tous vos outils PDF et Word, au meme endroit</p>
+                <p>Convertissez, compressez et organisez vos documents en quelques secondes. Des outils simples, rapides et accessibles directement en ligne.</p>
+                <div class="hero-buttons">
+                    <a href="#conversion" class="btn-primary">Convertir un fichier</a>
+                    <a href="outils.html" class="btn-secondary">Decouvrir les outils</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="features">
+            <div class="container">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-tools"></i>
+                    </div>
+                    <h3>10 outils PDF et Word</h3>
+                    <p>Tous les outils necessaires pour gerer vos documents en un seul endroit.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-download"></i>
+                    </div>
+                    <h3>Aucun logiciel a installer</h3>
+                    <p>Des outils disponibles directement dans votre navigateur, sans telechargement.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-laptop"></i>
+                    </div>
+                    <h3>Traitement local</h3>
+                    <p>Vos fichiers sont traites directement dans votre navigateur, jamais stockes sur nos serveurs.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Donnees respectees</h3>
+                    <p>Traitement 100% local, aucun fichier n'est conserve sur nos serveurs.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="conversion-demo" id="conversion">
+            <div class="container">
+                <div class="conversion-form">
+                    <h2>Convertissez un fichier en un instant</h2>
+                    <p>Choisissez le format souhaite, deposez votre fichier et lancez la conversion.</p>
+                    
+                    <div class="tool-selector">
+                        <select id="tool-select">
+                            <option value="">Que voulez-vous faire ?</option>
+                            <option value="word-pdf">Word vers PDF</option>
+                            <option value="pdf-word">PDF vers Word</option>
+                            <option value="img-pdf">JPG / PNG / WEBP vers PDF</option>
+                            <option value="pdf-jpg">PDF vers JPG</option>
+                            <option value="merge-pdf">Fusionner plusieurs PDF</option>
+                            <option value="compress-pdf">Compresser un PDF</option>
+                            <option value="split-pdf">Diviser PDF</option>
+                        </select>
+                    </div>
+                    
+                    <div class="file-upload" id="file-upload">
+                        <div class="upload-area" id="upload-area">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                            <p>Deposez votre fichier ici ou cliquez pour le selectionner</p>
+                            <p class="file-types">Formats acceptes : .docx</p>
+                            <input type="file" id="file-input" accept=".docx,.pdf,.jpg,.png,.webp" hidden>
+                        </div>
+                    </div>
+                    
+                    <div class="conversion-progress" id="conversion-progress" style="display: none;">
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="progress-fill"></div>
+                        </div>
+                        <p id="progress-text">Preparation...0%</p>
+                    </div>
+                    
+                    <div class="conversion-result" id="conversion-result" style="display: none;">
+                        <div class="success-icon">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <h3>Conversion terminee</h3>
+                        <p>Votre fichier est pret a etre telecharge</p>
+                        <button class="btn-primary" id="download-btn">Telecharger le resultat</button>
+                    </div>
+                    
+                    <button class="btn-primary" id="convert-btn" style="display: none;">Convertir en PDF</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="popular-tools">
+            <div class="container">
+                <h2>Les conversions les plus utilisees</h2>
+                <p>Des outils penses pour aller vite, sans inscription obligatoire.</p>
+                
+                <div class="tools-grid">
+                    <div class="tool-card">
+                        <div class="tool-icon">
+                            <i class="fas fa-file-word"></i>
+                        </div>
+                        <h3>Word en PDF</h3>
+                        <p>Populaire - Transformez vos documents .docx en PDF prets a partager.</p>
+                        <a href="word-en-pdf.html" class="btn-tool">Utiliser l'outil</a>
+                    </div>
+                    
+                    <div class="tool-card">
+                        <div class="tool-icon">
+                            <i class="fas fa-file-pdf"></i>
+                        </div>
+                        <h3>PDF en Word</h3>
+                        <p>Populaire - Recuperez le contenu de vos PDF dans un fichier Word modifiable.</p>
+                        <a href="pdf-en-word.html" class="btn-tool">Utiliser l'outil</a>
+                    </div>
+                    
+                    <div class="tool-card">
+                        <div class="tool-icon">
+                            <i class="fas fa-object-ungroup"></i>
+                        </div>
+                        <h3>Fusionner PDF</h3>
+                        <p>Reunissez plusieurs PDF en un seul document ordonne.</p>
+                        <a href="fusionner-pdf.html" class="btn-tool">Utiliser l'outil</a>
+                    </div>
+                    
+                    <div class="tool-card">
+                        <div class="tool-icon">
+                            <i class="fas fa-compress"></i>
+                        </div>
+                        <h3>Compresser PDF</h3>
+                        <p>Reduisez le poids de vos PDF pour l'envoi par e-mail.</p>
+                        <a href="compresser-pdf.html" class="btn-tool">Utiliser l'outil</a>
+                    </div>
+                    
+                    <div class="tool-card">
+                        <div class="tool-icon">
+                            <i class="fas fa-cut"></i>
+                        </div>
+                        <h3>Diviser PDF</h3>
+                        <p>Extrayez les pages ou separez un PDF en plusieurs fichiers.</p>
+                        <a href="diviser-pdf.html" class="btn-tool">Utiliser l'outil</a>
+                    </div>
+                    
+                    <div class="tool-card">
+                        <div class="tool-icon">
+                            <i class="fas fa-image"></i>
+                        </div>
+                        <h3>Images en PDF</h3>
+                        <p>Convertissez vos JPG, PNG et WEBP en un PDF unique.</p>
+                        <a href="image-en-pdf.html" class="btn-tool">Utiliser l'outil</a>
+                    </div>
+                </div>
+                
+                <div class="view-all-tools">
+                    <a href="outils.html" class="btn-outline">Voir les 10 outils</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="why-docuconvert">
+            <div class="container">
+                <h2>Pourquoi choisir DocuConvert ?</h2>
+                
+                <div class="benefits-grid">
+                    <div class="benefit-item">
+                        <h3>Rapide</h3>
+                        <p>Les conversions s'executent directement dans votre navigateur, sans file d'attente.</p>
+                    </div>
+                    <div class="benefit-item">
+                        <h3>Securise</h3>
+                        <p>Vos documents ne sont pas stockes : ils restent sur votre appareil.</p>
+                    </div>
+                    <div class="benefit-item">
+                        <h3>Tous vos ecrans</h3>
+                        <p>Ordinateur, tablette ou mobile, l'interface s'adapte automatiquement.</p>
+                    </div>
+                    <div class="benefit-item">
+                        <h3>Simple</h3>
+                        <p>Trois etapes : deposer, convertir, telecharger. Aucune competence technique.</p>
+                    </div>
+                    <div class="benefit-item">
+                        <h3>Tout au meme endroit</h3>
+                        <p>Dix outils PDF et Word reunis sur une seule plateforme.</p>
+                    </div>
+                    <div class="benefit-item">
+                        <h3>Accompagne</h3>
+                        <p>Des guides, tutoriels video et une equipe joignable en cas de question.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="pricing-preview">
+            <div class="container">
+                <h2>Abonnements</h2>
+                
+                <div class="pricing-grid">
+                    <div class="pricing-card">
+                        <h3>Gratuit</h3>
+                        <div class="price">€0</div>
+                        <ul>
+                            <li>3 conversions par jour</li>
+                            <li>Fichiers jusqu'a 25 Mo</li>
+                            <li>Acces aux outils essentiels</li>
+                            <li>Publicites affichees</li>
+                        </ul>
+                        <a href="tarifs.html" class="btn-outline">Voir la formule</a>
+                    </div>
+                    
+                    <div class="pricing-card popular">
+                        <div class="popular-badge">Le plus choisi</div>
+                        <h3>Premium</h3>
+                        <div class="price">€9.99 / mois</div>
+                        <ul>
+                            <li>Jusqu'a 50 conversions par jour</li>
+                            <li>Fichiers jusqu'a 60 Mo</li>
+                            <li>Traitement prioritaire</li>
+                            <li>Historique etendu</li>
+                            <li>Aucune publicite</li>
+                        </ul>
+                        <a href="tarifs.html" class="btn-primary">Choisir Premium</a>
+                    </div>
+                    
+                    <div class="pricing-card">
+                        <h3>Business</h3>
+                        <div class="price">€29.99 / mois</div>
+                        <ul>
+                            <li>Conversions etendues</li>
+                            <li>Fichiers jusqu'a 100 Mo</li>
+                            <li>Fonctionnalites avancees</li>
+                            <li>Conversion en lot</li>
+                            <li>Support prioritaire</li>
+                        </ul>
+                        <a href="tarifs.html" class="btn-outline">Voir la formule</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="tutorials-preview">
+            <div class="container">
+                <h2>Nos derniers tutoriels video</h2>
+                
+                <div class="tutorials-grid">
+                    <div class="tutorial-card">
+                        <div class="tutorial-thumbnail">
+                            <i class="fas fa-play-circle"></i>
+                        </div>
+                        <h3>Word et bureautique</h3>
+                        <h4>Convertir un Word en PDF en 30 secondes</h4>
+                        <p>Demonstration complete de l'outil DocuConvert : selection du fichier, conversion et telechargement du PDF final.</p>
+                        <a href="tutoriels.html" class="btn-text">Voir le tutoriel -></a>
+                    </div>
+                    
+                    <div class="tutorial-card">
+                        <div class="tutorial-thumbnail">
+                            <i class="fas fa-play-circle"></i>
+                        </div>
+                        <h3>Conversion PDF</h3>
+                        <h4>Reduire le poids d'un PDF pour l'envoyer par e-mail</h4>
+                        <p>Toutes les etapes pour faire passer un dossier de 40 Mo a moins de 10 Mo sans degrader la lisibilite du texte.</p>
+                        <a href="tutoriels.html" class="btn-text">Voir le tutoriel -></a>
+                    </div>
+                    
+                    <div class="tutorial-card">
+                        <div class="tutorial-thumbnail">
+                            <i class="fas fa-play-circle"></i>
+                        </div>
+                        <h3>Productivite</h3>
+                        <h4>Fusionner et reorganiser des PDF comme un pro</h4>
+                        <p>Maitrisez la fusion, la division et la reorganisation des pages pour preparer des dossiers impeccables.</p>
+                        <a href="tutoriels.html" class="btn-text">Voir le tutoriel -></a>
+                    </div>
+                </div>
+                
+                <div class="view-all-tutorials">
+                    <a href="tutoriels.html" class="btn-outline">Tous les tutoriels</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="blog-preview">
+            <div class="container">
+                <h2>Derniers articles publies</h2>
+                
+                <div class="blog-grid">
+                    <div class="blog-card">
+                        <div class="blog-image">
+                            <img src="img/blog1.jpg" alt="Convertir un Word en PDF">
+                        </div>
+                        <div class="blog-content">
+                            <span class="blog-category">Word et bureautique</span>
+                            <h3><a href="blog/convertir-un-word-en-pdf-le-guide-complet">Convertir un Word en PDF : le guide complet</a></h3>
+                            <p>Pourquoi et comment transformer vos documents Word en PDF sans perdre la lisibilite, et quels pieges eviter.</p>
+                            <div class="blog-meta">
+                                <span><i class="far fa-calendar"></i> 2026-02-18</span>
+                                <span><i class="far fa-clock"></i> 6 min de lecture</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="blog-card">
+                        <div class="blog-image">
+                            <img src="img/blog2.jpg" alt="Compresser un PDF">
+                        </div>
+                        <div class="blog-content">
+                            <span class="blog-category">Conversion PDF</span>
+                            <h3><a href="blog/compresser-un-pdf-sans-perdre-en-qualite">Compresser un PDF sans perdre en qualite</a></h3>
+                            <p>Les bonnes pratiques pour alleger un PDF trop lourd destine a l'envoi par e-mail ou a la mise en ligne.</p>
+                            <div class="blog-meta">
+                                <span><i class="far fa-calendar"></i> 2026-02-11</span>
+                                <span><i class="far fa-clock"></i> 5 min de lecture</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="blog-card">
+                        <div class="blog-image">
+                            <img src="img/blog3.jpg" alt="Fusionner plusieurs PDF">
+                        </div>
+                        <div class="blog-content">
+                            <span class="blog-category">Guides pratiques</span>
+                            <h3><a href="blog/fusionner-plusieurs-pdf-m%c3%a9thode-et-bonnes-pratiques">Fusionner plusieurs PDF : methode et bonnes pratiques</a></h3>
+                            <p>Comment reunir factures, contrats et annexes dans un document unique et parfaitement ordonne.</p>
+                            <div class="blog-meta">
+                                <span><i class="far fa-calendar"></i> 2026-02-04</span>
+                                <span><i class="far fa-clock"></i> 4 min de lecture</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="view-all-blog">
+                    <a href="blog.html" class="btn-outline">Tous les articles</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>DocuConvert</h3>
+                    <p>Convertissez, compressez et organisez vos documents en ligne, sans installation. Rapide, simple et securise.</p>
+                    <div class="social-links">
+                        <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                        <a href="#" aria-label="X"><i class="fab fa-x-twitter"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Outils</h4>
+                    <ul>
+                        <li><a href="word-en-pdf.html">Word en PDF</a></li>
+                        <li><a href="pdf-en-word.html">PDF en Word</a></li>
+                        <li><a href="fusionner-pdf.html">Fusionner PDF</a></li>
+                        <li><a href="compresser-pdf.html">Compresser PDF</a></li>
+                        <li><a href="outils.html">Tous les outils</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Ressources</h4>
+                    <ul>
+                        <li><a href="blog.html">Blog</a></li>
+                        <li><a href="tutoriels.html">Tutoriels video</a></li>
+                        <li><a href="tarifs.html">Tarifs et abonnements</a></li>
+                        <li><a href="a-propos.html">A propos</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Informations legales</h4>
+                    <ul>
+                        <li><a href="confidentialite.html">Politique de confidentialite</a></li>
+                        <li><a href="conditions.html">Conditions d'utilisation</a></li>
+                        <li><a href="cookies.html">Politique cookies</a></li>
+                        <li><a href="mentions-legales.html">Mentions legales</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2026 DocuConvert. Tous droits reserves. Vos fichiers sont traites localement dans votre navigateur.</p>
+                <div class="footer-links">
+                    <a href="confidentialite.html">Confidentialite</a>
+                    <a href="conditions.html">Conditions</a>
+                    <a href="cookies.html">Cookies</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
